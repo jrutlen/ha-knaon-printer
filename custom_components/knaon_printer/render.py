@@ -145,9 +145,13 @@ def encode(
     direction: int,
     invert: bool,
     copies: int = 1,
+    offset_x_mm: float = 0,
+    offset_y_mm: float = 0,
 ) -> bytes:
     """TSPL job. BITMAP bits: 1 = blank, 0 = burn, same as PIL mode "1"."""
-    bw = _black_and_white(img)
+    bw = Image.new("1", img.size, 1)
+    shift = round(offset_x_mm * DOTS_PER_MM), round(offset_y_mm * DOTS_PER_MM)
+    bw.paste(_black_and_white(img), shift)
     stride = (bw.width + 7) // 8
     data = bw.tobytes()
     out = bytearray(

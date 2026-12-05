@@ -47,6 +47,14 @@ def test_job_reproduces_the_page():
     assert decode(job).tobytes() == render._black_and_white(page).tobytes()
 
 
+def test_offset_moves_the_print():
+    page = Image.new("L", SIZE, 255)
+    page.paste(0, (100, 200, 108, 216))
+    job = render.encode(page, invert=False, offset_x_mm=1, offset_y_mm=-2, **PAPER)
+    ink = decode(job).convert("L").point(lambda v: 255 - v).getbbox()
+    assert ink == (108, 184, 116, 200)
+
+
 def test_blank_label_sends_no_bitmap():
     job = render.encode(Image.new("L", SIZE, 255), invert=False, **PAPER)
     assert b"BITMAP" not in job

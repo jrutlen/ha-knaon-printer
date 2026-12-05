@@ -20,6 +20,8 @@ from .const import (
     CONF_GAP,
     CONF_HEIGHT,
     CONF_INVERT,
+    CONF_OFFSET_X,
+    CONF_OFFSET_Y,
     CONF_WIDTH,
     DEFAULTS,
     DOMAIN,
@@ -104,6 +106,12 @@ class KnaonOptionsFlow(OptionsFlow):
             ),
             vol.Required(CONF_GAP, default=now[CONF_GAP]): vol.All(
                 number, vol.Range(min=0, max=10)
+            ),
+            vol.Required(CONF_OFFSET_X, default=now[CONF_OFFSET_X]): vol.All(
+                number, vol.Range(min=-10, max=10)
+            ),
+            vol.Required(CONF_OFFSET_Y, default=now[CONF_OFFSET_Y]): vol.All(
+                number, vol.Range(min=-10, max=10)
             ),
             vol.Required(CONF_DENSITY, default=now[CONF_DENSITY]): vol.All(
                 vol.Coerce(int), vol.Range(min=0, max=15)

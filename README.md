@@ -27,17 +27,38 @@ You need Home Assistant 2026.3 or newer, and a Bluetooth adapter or an active
 
 Without HACS, copy `custom_components/knaon_printer` into your `custom_components` folder.
 
-Label size, gap, darkness and Bluetooth speed are under **Configure**. The built-in labels
+Label size, gap, darkness, print position and Bluetooth speed are under **Configure**. If
+prints sit a little off centre, move them there. The built-in labels
 are designed for 4x6 and scale with the label width.
 
 ## Built-in labels
 
+Every label below is drawn with made-up data, exactly as it prints.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/calendar-day.png" alt="Day planner" width="260"><br><b>Day planner</b><br><code>print_calendar</code></td>
+<td align="center" width="33%"><img src="docs/calendar-week.png" alt="Weekly agenda" width="260"><br><b>Weekly agenda</b><br><code>print_calendar</code><br><code>view: week</code></td>
+<td align="center" width="33%"><img src="docs/weather-today.png" alt="Today's weather" width="260"><br><b>Today's weather</b><br><code>print_weather</code></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/weather-week.png" alt="Weekly weather" width="260"><br><b>Weekly weather</b><br><code>print_weather</code><br><code>view: week</code></td>
+<td align="center" width="33%"><img src="docs/briefing.png" alt="Daily briefing" width="260"><br><b>Daily briefing</b><br><code>print_briefing</code></td>
+<td align="center" width="33%"><img src="docs/list.png" alt="Checklist" width="260"><br><b>Checklist</b><br><code>print_list</code></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/note.png" alt="Note" width="260"><br><b>Note</b><br><code>print_note</code></td>
+<td align="center" width="33%"><img src="docs/tag.png" alt="Storage tag" width="260"><br><b>Storage tag</b><br><code>print_tag</code></td>
+<td align="center" width="33%"><img src="docs/wifi.png" alt="Guest Wi-Fi" width="260"><br><b>Guest Wi-Fi</b><br><code>print_wifi</code></td>
+</tr>
+</table>
+
 | Action | Prints |
 |---|---|
-| `knaon_printer.print_calendar` | A day planner, or an agenda of the coming days (`view: week`) |
+| `knaon_printer.print_calendar` | A day planner with an hour grid, or an agenda of the coming days (`view: week`). Takes several calendars and prints duplicate events once. |
 | `knaon_printer.print_weather` | Today and the next hours, or the coming week (`view: week`) |
-| `knaon_printer.print_briefing` | Today's weather, schedule and to-dos on one label |
-| `knaon_printer.print_list` | A to-do list or your own items, with checkboxes and blank lines |
+| `knaon_printer.print_briefing` | Today's weather, schedule and to-dos on one label. Leave a part out by not giving its entity. |
+| `knaon_printer.print_list` | Open items of a to-do list, or your own items, with checkboxes and blank lines to write on |
 | `knaon_printer.print_note` | A message, as large as it fits |
 | `knaon_printer.print_tag` | A storage tag: QR code, big name, two small texts |
 | `knaon_printer.print_wifi` | A QR code that joins your Wi-Fi |
@@ -95,6 +116,8 @@ data:
       data: "123456789"
       code: code128
 ```
+
+<img src="docs/custom.png" alt="The label from this example" width="200">
 
 Fonts: `Lexend-Regular.ttf` (default), `Lexend-Bold.ttf`, `Poppins-Bold.ttf`,
 `Roboto-Medium.ttf`, and any font file you put in `/config/www/fonts`.

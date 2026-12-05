@@ -13,6 +13,8 @@ CONF_DENSITY = "density"
 CONF_INVERT = "invert"
 CONF_DIRECTION = "direction"
 CONF_DELAY = "delay_ms"
+CONF_OFFSET_X = "offset_x_mm"
+CONF_OFFSET_Y = "offset_y_mm"
 
 # 4x6 inch die-cut labels.
 DEFAULTS = {
@@ -22,5 +24,7 @@ DEFAULTS = {
     CONF_DENSITY: 8,
     CONF_INVERT: False,
     CONF_DIRECTION: 0,
+    CONF_OFFSET_X: 0.0,  # moves the print right
+    CONF_OFFSET_Y: 0.0,  # moves the print down
     CONF_DELAY: 5,  # pause between Bluetooth packets
 }
