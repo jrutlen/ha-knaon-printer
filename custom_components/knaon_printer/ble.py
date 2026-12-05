@@ -59,6 +59,11 @@ async def _connect(
     raise HomeAssistantError(f"Printer has no {write_uuid}. Services found: {seen}")
 
 
+def pace(delay: float, length: int) -> float:
+    """Seconds to wait after a packet: `delay` for every 20 bytes sent."""
+    return delay * length / 20
+
+
 async def exchange(
     hass: HomeAssistant,
     address: str,
@@ -79,15 +84,17 @@ async def exchange(
                 await client.start_notify(char, lambda _c, d: replies.append(bytes(d)))
 
         no_response = "write-without-response" in write.properties
-        # Often 20 even when the link negotiated more, so the delay sets the speed.
+        # Usually 20, but some adapters negotiate up to MAX_PACKET.
         size = min(MAX_PACKET, write.max_write_without_response_size)
         for payload in payloads:
             for i in range(0, len(payload), size):
-                await client.write_gatt_char(
-                    write, payload[i : i + size], response=not no_response
-                )
+                chunk = payload[i : i + size]
+                await client.write_gatt_char(write, chunk, response=not no_response)
                 if no_response:
-                    await asyncio.sleep(delay)
+                    # The delay is per 20 bytes. Pacing by packet let big packets
+                    # outrun the printer's buffer, which dropped the end of one job
+                    # and merged it with the next label.
+                    await asyncio.sleep(pace(delay, len(chunk)))
         # Also lets queued packets leave before the disconnect.
         await asyncio.sleep(listen)
 

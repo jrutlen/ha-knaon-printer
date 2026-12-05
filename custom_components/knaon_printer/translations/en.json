@@ -27,7 +27,7 @@
           "density": "Darkness (0-15)",
           "direction": "Direction (1 = rotated 180°)",
           "invert": "Swap black and white",
-          "delay_ms": "Pause between Bluetooth packets (ms)",
+          "delay_ms": "Pause per 20 bytes sent (ms)",
           "offset_x_mm": "Move print right (mm, negative = left)",
           "offset_y_mm": "Move print down (mm, negative = up)"
         }
@@ -411,7 +411,7 @@
         },
         "delay_ms": {
           "name": "Packet delay",
-          "description": "Pause between Bluetooth packets."
+          "description": "Pause for every 20 bytes sent."
         },
         "write_uuid": {
           "name": "Write characteristic",

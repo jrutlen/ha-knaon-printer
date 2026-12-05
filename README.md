@@ -165,8 +165,8 @@ mode: queued
 
 - **The printer doesn't report errors over Bluetooth.** If it is out of labels or the cover
   is open, the action still succeeds.
-- A full label takes around 20 seconds to send. If prints come out garbled, raise the pause
-  between Bluetooth packets under **Configure**.
+- A full label takes around 20 seconds to send. If prints come out garbled, raise the Bluetooth
+  pause under **Configure**.
 - "Printer is not visible": turn it on and close the phone app. The printer accepts one
   connection at a time.
 - The built-in labels are in English, and emoji are left out because the fonts have none.
