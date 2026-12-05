@@ -19,13 +19,16 @@ This project is not affiliated with KNAON.
 You need Home Assistant 2026.3 or newer, and a Bluetooth adapter or an active
 [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy.html) near the printer.
 
-1. In [HACS](https://hacs.xyz), open the three-dot menu, then **Custom repositories**.
-2. Add `https://github.com/jrutlen/ha-knaon-printer` with type **Integration**, and download it.
+1. Add this repository, `https://github.com/jrutlen/ha-knaon-printer`:
+   - **Home Assistant 2026.11 or newer:** **Settings → Marketplace → Add from link**.
+   - **Older versions:** in [HACS](https://hacs.xyz), open the three-dot menu, then
+     **Custom repositories**, and choose type **Integration**.
+2. Download it.
 3. Restart Home Assistant.
 4. Turn the printer on and close its phone app. It shows up under
    **Settings → Devices & services**.
 
-Without HACS, copy `custom_components/knaon_printer` into your `custom_components` folder.
+To install by hand, copy `custom_components/knaon_printer` into your `custom_components` folder.
 
 Label size, gap, darkness, print position and Bluetooth speed are under **Configure**. If
 prints sit a little off centre, move them there. The built-in labels
