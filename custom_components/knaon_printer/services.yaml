@@ -1,0 +1,455 @@
+print_label:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    payload:
+      required: true
+      example: '[{"type": "text", "x": 40, "y": 40, "value": "Hello", "size": 120}]'
+      selector:
+        object:
+    width:
+      selector:
+        number:
+          min: 8
+          max: 4000
+          mode: box
+          unit_of_measurement: dots
+    height:
+      selector:
+        number:
+          min: 8
+          max: 4000
+          mode: box
+          unit_of_measurement: dots
+    rotate:
+      default: '0'
+      selector:
+        select:
+          options:
+            - "0"
+            - "90"
+            - "180"
+            - "270"
+    dither:
+      default: false
+      selector:
+        boolean:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_image:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    url:
+      example: 'https://example.com/label.png'
+      selector:
+        text:
+    path:
+      example: '/config/www/label.png'
+      selector:
+        text:
+    image_entity:
+      selector:
+        entity:
+          domain:
+            - "camera"
+            - "image"
+    rotate:
+      selector:
+        select:
+          options:
+            - "0"
+            - "90"
+            - "180"
+            - "270"
+    dither:
+      default: true
+      selector:
+        boolean:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_list:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    todo_entity:
+      example: 'todo.shopping_list'
+      selector:
+        entity:
+          domain: todo
+    items:
+      example: '["Milk", "Eggs"]'
+      selector:
+        object:
+    title:
+      default: 'Shopping List'
+      selector:
+        text:
+    min_blank_lines:
+      default: 4
+      selector:
+        number:
+          min: 0
+          max: 50
+          mode: box
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_calendar:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    calendar_entity:
+      required: true
+      selector:
+        entity:
+          domain: calendar
+          multiple: true
+    view:
+      default: day
+      selector:
+        select:
+          options:
+            - 'day'
+            - 'week'
+    start_date:
+      selector:
+        date:
+    days:
+      default: 7
+      selector:
+        number:
+          min: 1
+          max: 31
+          mode: box
+    first_hour:
+      default: 7
+      selector:
+        number:
+          min: 0
+          max: 23
+          mode: box
+    last_hour:
+      default: 21
+      selector:
+        number:
+          min: 1
+          max: 24
+          mode: box
+    time_format:
+      selector:
+        select:
+          options:
+            - '12'
+            - '24'
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_weather:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    weather_entity:
+      required: true
+      selector:
+        entity:
+          domain: weather
+    view:
+      default: today
+      selector:
+        select:
+          options:
+            - 'today'
+            - 'week'
+    time_format:
+      selector:
+        select:
+          options:
+            - '12'
+            - '24'
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_briefing:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    weather_entity:
+      selector:
+        entity:
+          domain: weather
+    calendar_entity:
+      selector:
+        entity:
+          domain: calendar
+          multiple: true
+    todo_entity:
+      selector:
+        entity:
+          domain: todo
+          multiple: true
+    time_format:
+      selector:
+        select:
+          options:
+            - '12'
+            - '24'
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_note:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    message:
+      required: true
+      example: Back at 5
+      selector:
+        text:
+          multiline: true
+    title:
+      selector:
+        text:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_tag:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    name:
+      required: true
+      example: Winter clothes
+      selector:
+        text:
+    qr:
+      example: https://example.com/box/12
+      selector:
+        text:
+    footer_left:
+      example: Basement
+      selector:
+        text:
+    footer_right:
+      example: Shelf 2
+      selector:
+        text:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+print_wifi:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    ssid:
+      required: true
+      selector:
+        text:
+    password:
+      selector:
+        text:
+          type: password
+    security:
+      default: WPA
+      selector:
+        select:
+          options:
+            - 'WPA'
+            - 'WEP'
+            - 'nopass'
+    hidden:
+      default: false
+      selector:
+        boolean:
+    show_password:
+      default: true
+      selector:
+        boolean:
+    title:
+      default: Wi-Fi
+      selector:
+        text:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+    density:
+      selector:
+        number:
+          min: 0
+          max: 15
+          mode: box
+    preview:
+      default: false
+      selector:
+        boolean:
+send_raw:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: knaon_printer
+    text:
+      example: 'SELFTEST'
+      selector:
+        text:
+          multiline: true
+    hex:
+      example: '1b213f'
+      selector:
+        text:
+    listen:
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 30
+          mode: box
+          unit_of_measurement: s
+    delay_ms:
+      default: 20
+      selector:
+        number:
+          min: 0
+          max: 200
+          mode: box
+          unit_of_measurement: ms
+    write_uuid:
+      example: '0000ff02-0000-1000-8000-00805f9b34fb'
+      selector:
+        text:

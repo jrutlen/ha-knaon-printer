@@ -1,0 +1,425 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Set up {name}?"
+      },
+      "user": {
+        "data": {
+          "address": "Printer"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This printer is already set up.",
+      "already_in_progress": "Setup is already in progress.",
+      "no_devices_found": "No printer found. Turn it on and disconnect the phone app."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "width_mm": "Label width (mm)",
+          "height_mm": "Label height (mm)",
+          "gap_mm": "Gap between labels (mm, 0 = continuous paper)",
+          "density": "Darkness (0-15)",
+          "direction": "Direction (1 = rotated 180°)",
+          "invert": "Swap black and white",
+          "delay_ms": "Pause between Bluetooth packets (ms)"
+        }
+      }
+    }
+  },
+  "services": {
+    "print_label": {
+      "name": "Print label",
+      "description": "Draws text, QR codes, barcodes, icons, shapes and images, and prints them on one label.",
+      "fields": {
+        "payload": {
+          "name": "Payload",
+          "description": "List of imagespec elements. Positions are in dots, 8 per mm."
+        },
+        "width": {
+          "name": "Width",
+          "description": "Drawing width. Default: the label width."
+        },
+        "height": {
+          "name": "Height",
+          "description": "Drawing height. Default: the label height."
+        },
+        "rotate": {
+          "name": "Rotate",
+          "description": "Degrees clockwise. 90 and 270 give a landscape drawing area."
+        },
+        "dither": {
+          "name": "Dither",
+          "description": "Simulate grey with dots. Leave off for text and codes."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_image": {
+      "name": "Print image",
+      "description": "Prints a picture, scaled to fit the label.",
+      "fields": {
+        "url": {
+          "name": "URL",
+          "description": "Web address of the picture."
+        },
+        "path": {
+          "name": "File",
+          "description": "Local file in a folder Home Assistant may read."
+        },
+        "image_entity": {
+          "name": "Image entity",
+          "description": "Camera or image entity."
+        },
+        "rotate": {
+          "name": "Rotate",
+          "description": "Degrees clockwise. Default: whichever way fits best."
+        },
+        "dither": {
+          "name": "Dither",
+          "description": "Simulate grey with dots. Turn off for line art and codes."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_list": {
+      "name": "Print checklist",
+      "description": "Prints open to-do items with checkboxes, then blank lines to write on.",
+      "fields": {
+        "todo_entity": {
+          "name": "To-do list",
+          "description": "List to print. Only open items are printed."
+        },
+        "items": {
+          "name": "Items",
+          "description": "Items to print instead of a to-do list."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Heading on the label."
+        },
+        "min_blank_lines": {
+          "name": "Minimum blank lines",
+          "description": "The rest of the last label is always filled with blank lines."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_calendar": {
+      "name": "Print calendar",
+      "description": "A day planner with an hour grid, or an agenda of the coming days.",
+      "fields": {
+        "calendar_entity": {
+          "name": "Calendars",
+          "description": "One or more. Duplicate events are printed once."
+        },
+        "view": {
+          "name": "View",
+          "description": "Day planner or multi-day agenda."
+        },
+        "start_date": {
+          "name": "Date",
+          "description": "First day. Default: today."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Length of the agenda."
+        },
+        "first_hour": {
+          "name": "First hour",
+          "description": "Start of the day planner. Earlier events extend it."
+        },
+        "last_hour": {
+          "name": "Last hour",
+          "description": "End of the day planner. Later events extend it."
+        },
+        "time_format": {
+          "name": "Time format",
+          "description": "12 or 24 hour clock. Default: by Home Assistant's country."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_weather": {
+      "name": "Print weather",
+      "description": "Today with the next hours, or the coming week.",
+      "fields": {
+        "weather_entity": {
+          "name": "Weather",
+          "description": "Weather entity."
+        },
+        "view": {
+          "name": "View",
+          "description": "Today or the week."
+        },
+        "time_format": {
+          "name": "Time format",
+          "description": "12 or 24 hour clock. Default: by Home Assistant's country."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_briefing": {
+      "name": "Print daily briefing",
+      "description": "Today's weather, schedule and to-dos on one label. Parts you leave empty are left out.",
+      "fields": {
+        "weather_entity": {
+          "name": "Weather",
+          "description": "Weather entity."
+        },
+        "calendar_entity": {
+          "name": "Calendars",
+          "description": "One or more."
+        },
+        "todo_entity": {
+          "name": "To-do lists",
+          "description": "One or more. Only open items are printed."
+        },
+        "time_format": {
+          "name": "Time format",
+          "description": "12 or 24 hour clock. Default: by Home Assistant's country."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_note": {
+      "name": "Print note",
+      "description": "A message, as large as it fits.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Text to print."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Heading above the message."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_tag": {
+      "name": "Print storage tag",
+      "description": "A QR code, a big name and two small texts at the bottom.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "The big text."
+        },
+        "qr": {
+          "name": "QR code",
+          "description": "Link or text for the QR code."
+        },
+        "footer_left": {
+          "name": "Bottom left",
+          "description": "Small text, such as the room."
+        },
+        "footer_right": {
+          "name": "Bottom right",
+          "description": "Small text, such as the shelf."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "print_wifi": {
+      "name": "Print guest Wi-Fi",
+      "description": "A QR code that joins the network, with the details in text.",
+      "fields": {
+        "ssid": {
+          "name": "Network",
+          "description": "Network name."
+        },
+        "password": {
+          "name": "Password",
+          "description": "Network password."
+        },
+        "security": {
+          "name": "Security",
+          "description": "WPA covers WPA2 and WPA3. Use nopass for an open network."
+        },
+        "hidden": {
+          "name": "Hidden network",
+          "description": "The network doesn't broadcast its name."
+        },
+        "show_password": {
+          "name": "Show password",
+          "description": "Also print the password as text."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Heading."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies."
+        },
+        "density": {
+          "name": "Darkness",
+          "description": "Overrides the printer's darkness setting for this job."
+        },
+        "preview": {
+          "name": "Preview",
+          "description": "Return the label as a PNG data URL instead of printing it."
+        }
+      }
+    },
+    "send_raw": {
+      "name": "Send raw command",
+      "description": "Sends TSPL commands and returns the printer's replies. For testing.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "TSPL commands, one per line."
+        },
+        "hex": {
+          "name": "Hex",
+          "description": "Raw bytes in hex."
+        },
+        "listen": {
+          "name": "Listen",
+          "description": "How long to wait for replies."
+        },
+        "delay_ms": {
+          "name": "Packet delay",
+          "description": "Pause between Bluetooth packets."
+        },
+        "write_uuid": {
+          "name": "Write characteristic",
+          "description": "UUID to write to."
+        },
+        "device_id": {
+          "name": "Printer",
+          "description": "Needed only with more than one printer."
+        }
+      }
+    }
+  }
+}
